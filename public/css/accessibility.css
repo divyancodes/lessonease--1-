@@ -1,0 +1,294 @@
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  src: url("/assets/AtkinsonHyperlegible-Regular.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  src: url("/assets/AtkinsonHyperlegible-Bold.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700 900;
+  font-display: swap;
+}
+
+/* Pins one recognizable accessibility launcher at the right side of every page. */
+.accessibility-toolbar {
+  position: fixed;
+  z-index: 1100;
+  top: 50%;
+  right: max(0.75rem, env(safe-area-inset-right));
+  transform: translateY(-50%);
+  font-size: 1rem;
+}
+.a11y-launcher {
+  width: 3.5rem;
+  min-height: 3.5rem;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 2px solid var(--surface);
+  border-radius: 50%;
+  background: var(--accent-dark);
+  color: #fff;
+  font-size: 1.55rem;
+  font-weight: 800;
+  line-height: 1;
+  box-shadow: 0 8px 24px rgba(32, 45, 41, 0.22);
+}
+.a11y-launcher:hover, .a11y-launcher[aria-expanded="true"] { background: var(--accent); }
+.a11y-panel {
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 0.7rem);
+  width: min(20rem, calc(100vw - 5.5rem));
+  max-height: min(88vh, 48rem);
+  overflow: auto;
+  padding: 1rem;
+  transform: translateY(-50%);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 16px 48px rgba(32, 45, 41, 0.2);
+}
+.a11y-panel[hidden] { display: none; }
+.a11y-panel-header { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.5rem; }
+.a11y-panel h2 { margin: 0; font-family: inherit; font-size: 1rem; font-weight: 800; letter-spacing: 0; }
+.a11y-close { width: 2.75rem; min-height: 2.75rem; flex: none; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: var(--surface); color: var(--ink); font-size: 1.35rem; line-height: 1; }
+.a11y-controls { display: grid; gap: 0.7rem; }
+.a11y-section { padding-bottom: 0.55rem; border-bottom: 1px solid var(--line); }
+.a11y-section h3 { margin: 0 0 0.3rem; color: var(--muted); font-family: inherit; font-size: 0.76rem; font-weight: 800; letter-spacing: 0.06em; line-height: 1.3; text-transform: uppercase; }
+.a11y-control-group { display: grid; gap: 0.1rem; }
+.a11y-size-controls { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 0.2rem; }
+.a11y-button, .a11y-select {
+  min-height: 44px;
+  padding: 0.45rem 0.55rem;
+  border: 0;
+  border-radius: 0.55rem;
+  background: transparent;
+  color: var(--ink);
+  font-size: 0.88rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.a11y-button { width: 100%; display: flex; align-items: center; gap: 0.7rem; text-align: left; }
+.a11y-size-controls .a11y-button { justify-content: center; gap: 0.35rem; }
+.a11y-button:hover, .a11y-button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent-dark); }
+.a11y-button:disabled { cursor: not-allowed; opacity: 0.48; }
+.a11y-button:disabled:hover { background: transparent; color: var(--ink); }
+.a11y-button:active { transform: translateY(1px); }
+.a11y-icon { width: 1.8rem; min-width: 1.8rem; display: inline-grid; place-items: center; color: var(--accent-dark); font-size: 1.08rem; font-weight: 800; line-height: 1; }
+.a11y-icon svg { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.a11y-size-label { min-width: 3.4rem; color: var(--muted); font-size: 0.82rem; font-weight: 700; text-align: center; }
+.a11y-select-row { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 0.75rem; margin-top: 0.4rem; color: var(--muted); font-size: 0.84rem; font-weight: 700; }
+.a11y-select { min-width: 0; border: 1px solid var(--line); background: var(--surface); }
+.a11y-reset { margin-top: 0.1rem; color: var(--accent-dark); }
+.a11y-status { min-height: 1.55rem; margin: 0; color: var(--muted); font-size: 0.83rem; line-height: 1.4; }
+.a11y-status:empty { min-height: 0; margin: 0; }
+.voice-input-button { min-height: 44px; margin: 0.5rem 0.45rem 0 0; padding: 0.45rem 0.8rem; border: 1px solid #d5dbd4; border-radius: 999px; background: var(--surface); color: var(--accent-dark); font-size: 0.85rem; font-weight: 700; }
+.voice-input-button:hover { border-color: var(--accent); background: var(--accent-soft); }
+
+.setup-dialog {
+  width: min(92vw, 590px);
+  max-width: 590px;
+  max-height: min(88vh, 760px);
+  overflow-y: auto;
+  padding: 0;
+  border: 1px solid #d9ddd2;
+  border-radius: 1.35rem;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 26px 80px rgba(18, 33, 27, 0.22);
+}
+.setup-dialog::backdrop { background: rgba(27, 40, 34, 0.46); backdrop-filter: blur(3px); }
+.setup-dialog-inner { padding: clamp(1.3rem, 5vw, 2.3rem); }
+.setup-dialog h2 { margin: 0 0 0.75rem; font-size: clamp(1.7rem, 6vw, 2.2rem); }
+.setup-dialog p { margin: 0 0 1.2rem; color: var(--muted); }
+.setup-options { margin: 1.2rem 0 1.45rem; padding: 1rem; border: 1px solid var(--line); border-radius: 0.9rem; }
+.setup-options legend { padding: 0 0.35rem; color: var(--accent-dark); font-size: 0.9rem; font-weight: 800; }
+.setup-option { display: flex; align-items: flex-start; gap: 0.75rem; padding: 0.55rem 0; color: var(--ink); font-size: 1rem; line-height: 1.45; }
+.setup-option input { width: 1.25rem; height: 1.25rem; flex: none; margin: 0.08rem 0 0; accent-color: var(--accent); }
+.setup-dialog-actions { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 1.25rem; }
+.setup-dialog-actions .button { flex: 1 1 auto; }
+.setup-listen { margin: 0.1rem 0 0; }
+
+body.high-contrast {
+  color-scheme: dark;
+  --paper: #000;
+  --surface: #050505;
+  --surface-soft: #111;
+  --ink: #fff;
+  --muted: #f4f4f4;
+  --line: #f5f5f5;
+  --accent: #ffed00;
+  --accent-dark: #ffed00;
+  --accent-soft: #181818;
+  --clay: #ffed00;
+  --clay-soft: #111;
+  --sun: #ffed00;
+  --focus: #ffed00;
+  --shadow-soft: none;
+  background: #000;
+  color: #fff;
+}
+body.high-contrast .hero,
+body.high-contrast .pathway-card,
+body.high-contrast .how-section,
+body.high-contrast .steps-list li,
+body.high-contrast .site-footer,
+body.high-contrast .phase-note,
+body.high-contrast .setup-dialog,
+body.high-contrast .a11y-panel,
+body.high-contrast .a11y-close,
+body.high-contrast .a11y-button,
+body.high-contrast .a11y-select,
+body.high-contrast .button-quiet,
+body.high-contrast .ai-warning {
+  border: 2px solid #fff;
+  background: #000;
+  color: #fff;
+  box-shadow: none;
+}
+body.high-contrast .a11y-launcher { border: 2px solid #ffed00; background: #ffed00; color: #000; }
+body.high-contrast .a11y-icon { color: #ffed00; }
+body.high-contrast .a11y-button[aria-pressed="true"] { border: 1px solid #ffed00; background: #000; color: #ffed00; }
+body.high-contrast :is(a, .brand, .brand-accent, .eyebrow, .card-link, .step-number, .footer-brand, .phase-note strong, .ai-warning strong) { color: #ffed00; }
+body.high-contrast .brand-mark svg { fill: #000; stroke: #ffed00; }
+body.high-contrast .hero-art img { filter: grayscale(1) contrast(1.35); mix-blend-mode: normal; }
+body.high-contrast .art-caption { border: 2px solid #fff; background: #000; color: #ffed00; }
+body.high-contrast .button-primary { border: 2px solid #ffed00; background: #ffed00; color: #000; }
+body.high-contrast .button-primary:hover { background: #fff; color: #000; }
+body.high-contrast .setup-dialog::backdrop { background: rgba(0, 0, 0, 0.84); }
+body.high-contrast :focus-visible { outline-color: #ffed00; }
+
+body.readable-font,
+body.readable-font :is(button, input, select, textarea, h1, h2, h3) { font-family: "Atkinson Hyperlegible", Arial, sans-serif; }
+body.more-line-spacing { line-height: 2; }
+body.more-line-spacing :is(p, li, label, .card-description, .card-title) { line-height: 1.9; }
+
+@media (max-width: 760px) {
+  .a11y-button, .a11y-select { font-size: 0.8rem; }
+  .a11y-status { font-size: 0.8rem; }
+}
+@media (max-width: 620px) {
+  .accessibility-toolbar { top: auto; right: max(0.55rem, env(safe-area-inset-right)); bottom: max(0.65rem, env(safe-area-inset-bottom)); transform: none; }
+  .a11y-panel { top: auto; right: 0; bottom: calc(100% + 0.6rem); width: min(20rem, calc(100vw - 1.1rem)); max-height: min(76vh, 38rem); transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .a11y-button:active { transform: none; }
+}
+
+/* Keeps assistive text available to screen readers without adding visual clutter. */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+
+/* Preserves legible borders, fields, and focus contrast throughout the Phase 2 teacher workflow. */
+body.high-contrast .form-panel,
+body.high-contrast .saved-lessons-panel,
+body.high-contrast .review-panel,
+body.high-contrast .source-pane,
+body.high-contrast .adapted-pane,
+body.high-contrast .editor-card,
+body.high-contrast .question-card,
+body.high-contrast .support-group,
+body.high-contrast .question-options-fieldset,
+body.high-contrast .credential-panel,
+body.high-contrast .edit-key-value,
+body.high-contrast .saved-lesson-button,
+body.high-contrast .form-field input,
+body.high-contrast .form-field textarea,
+body.high-contrast .form-field select {
+  border: 2px solid #fff;
+  background: #000;
+  color: #fff;
+  box-shadow: none;
+}
+body.high-contrast .sample-label { border: 2px solid #ffed00; background: #000; color: #fff; }
+body.high-contrast .sample-label strong,
+body.high-contrast .lesson-code-large,
+body.high-contrast .private-key-warning { color: #ffed00; }
+body.high-contrast .saved-lesson-button:hover { background: #181818; }
+
+
+/* Keeps student lesson and practice surfaces high-contrast with explicit borders. */
+body.high-contrast .lesson-summary-panel,
+body.high-contrast .lesson-section-panel,
+body.high-contrast .practice-panel,
+body.high-contrast .results-panel,
+body.high-contrast .lesson-subpanel,
+body.high-contrast .practice-question-card,
+body.high-contrast .vocabulary-disclosure,
+body.high-contrast .comparison-panel #original-content {
+  border: 2px solid #fff;
+  background: #000;
+  color: #fff;
+  box-shadow: none;
+}
+body.high-contrast .vocabulary-disclosure summary,
+body.high-contrast .score-summary,
+body.high-contrast .all-correct-message { color: #ffed00; }
+body.high-contrast .answer-feedback { border: 2px solid #ffed00; background: #000; color: #fff; }
+body.high-contrast .answer-feedback.answer-retry { border-color: #fff; }
+body.high-contrast .practice-option:hover { background: #181818; }
+
+
+/* Extends the shared high-contrast theme to support-level choices and Words cards. */
+body.high-contrast :is(.level-picker-panel, .level-placeholder-panel, .words-card-screen, .words-matching-screen, .word-learning-card, .correct-word-pair) {
+  border: 2px solid #fff;
+  background: #000;
+  color: #fff;
+  box-shadow: none;
+}
+body.high-contrast :is(.level-choice-button, .picture-choice-button, .word-picture, .word-teacher-note) {
+  border: 2px solid #fff;
+  background: #000;
+  color: #fff;
+}
+body.high-contrast .level-choice-button[aria-pressed="true"],
+body.high-contrast .picture-choice-button.is-correct-picture { border-color: #ffed00; background: #000; color: #fff; }
+body.high-contrast .level-choice-note,
+body.high-contrast .picture-choice-word { color: #fff; }
+body.high-contrast .matching-feedback { border: 2px solid #ffed00; background: #000; color: #fff; }
+
+/* Gives the new Phrases cards and activities the same clear high-contrast surfaces as existing lesson views. */
+body.high-contrast :is(.phrases-card-screen, .phrases-question-screen, .phrase-learning-card, .phrase-question-card, .phrase-question-context, .phrase-picture) {
+  border: 2px solid #fff;
+  background: #000;
+  color: #fff;
+  box-shadow: none;
+}
+body.high-contrast .phrase-answer-option { border: 2px solid #fff; background: #000; color: #fff; }
+body.high-contrast .phrase-keyword-meaning, body.high-contrast .phrase-answer-feedback { border: 2px solid #ffed00; background: #000; color: #fff; }
+
+/* Keeps correct and incorrect answer outlines discernible with high-contrast colours. */
+body.high-contrast :is(.practice-option.is-correct-answer, .phrase-answer-option.is-correct-answer, .picture-choice-button.is-correct-picture) {
+  border: 3px solid #ffed00;
+  background: #000;
+  color: #fff;
+  box-shadow: none;
+}
+body.high-contrast :is(.practice-option.is-incorrect-answer, .phrase-answer-option.is-incorrect-answer, .picture-choice-button.is-incorrect-picture) {
+  border: 3px dashed #fff;
+  background: #000;
+  color: #fff;
+  box-shadow: none;
+}
+body.high-contrast .answer-state-label { border: 1px solid #fff; color: #fff; }
+body.high-contrast .answer-feedback.answer-correct,
+body.high-contrast .phrase-answer-feedback.answer-correct,
+body.high-contrast .matching-feedback.answer-correct { border: 2px solid #ffed00; background: #000; color: #fff; }
+body.high-contrast .answer-feedback.answer-retry,
+body.high-contrast .phrase-answer-feedback.answer-retry,
+body.high-contrast .matching-feedback.answer-retry { border: 2px solid #fff; background: #000; color: #fff; }

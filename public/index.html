@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f7f1">
+  <meta name="description" content="A calmer way to make classroom lessons easier to follow, one small step at a time.">
+  <title>LessonEase — learning, one step at a time</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/accessibility.css">
+  <script defer src="/js/common.js"></script>
+  <script defer src="/js/accessibility.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/" aria-label="LessonEase home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" focusable="false">
+            <path d="M6 10.5c5.5-2.1 10-.9 14 2.1v20c-4-3-8.5-4.2-14-2.1z" />
+            <path d="M34 10.5c-5.5-2.1-10-.9-14 2.1v20c4-3 8.5-4.2 14-2.1z" />
+            <path d="M20 13v19.6" />
+          </svg>
+        </span>
+        <span>Lesson<span class="brand-accent">Ease</span></span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="#how-it-works">How it works</a>
+        <a href="/teacher.html">I'm a teacher</a>
+      </nav>
+    </div>
+    <div class="toolbar-wrap" data-accessibility-toolbar></div>
+  </header>
+
+  <main class="page-shell" id="main-content" tabindex="-1">
+    <section class="hero" aria-labelledby="greeting-heading">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> A gentler way through a lesson</p>
+        <div class="greeting-line">
+          <h1 id="greeting-heading" data-greeting>Let's learn one small step at a time.</h1>
+          <button class="button button-quiet greeting-speak" type="button" data-speak-target="#greeting-heading">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 10v4h4l5 4V6l-5 4H4z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg>
+            Read this aloud
+          </button>
+        </div>
+        <p class="hero-intro">Choose a lesson that has been checked by your teacher, or get a quick overview. You can take your time and move at your own pace.</p>
+      </div>
+      <figure class="hero-art">
+        <img src="/assets/botanical-shapes.jpg" alt="Soft botanical shapes in sage, cream, and terracotta">
+        <figcaption class="art-caption"><span aria-hidden="true">✦</span> One step at a time</figcaption>
+      </figure>
+    </section>
+
+    <section class="pathways" aria-labelledby="choose-heading">
+      <div class="section-heading">
+        <p class="eyebrow">Your next step</p>
+        <h2 id="choose-heading">How would you like to begin?</h2>
+      </div>
+      <div class="pathway-grid">
+        <a class="pathway-card approved-card" href="/approved.html">
+          <span class="card-icon card-icon-check" aria-hidden="true">
+            <svg viewBox="0 0 32 32" focusable="false"><path d="M8 4.5h11l6 6V27H8z"/><path d="M19 4.5v6h6M12 17l2.5 2.5L21 13"/></svg>
+          </span>
+          <span class="card-kicker">A steady starting point</span>
+          <span class="card-title">Teacher-approved materials</span>
+          <span class="card-description">Lessons your teacher has checked.</span>
+          <span class="card-link">Open a lesson <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="pathway-card overview-card" href="/ai.html">
+          <span class="card-icon card-icon-spark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" focusable="false"><path d="M16 3.5 18.6 13.4 28.5 16l-9.9 2.6L16 28.5l-2.6-9.9L3.5 16l9.9-2.6z"/><path d="m25 3 .8 3.2L29 7l-3.2.8L25 11l-.8-3.2L21 7l3.2-.8z"/></svg>
+          </span>
+          <span class="card-kicker">A quick starting point</span>
+          <span class="card-title">Quick AI overview</span>
+          <span class="card-description">Need a fast summary? AI can create a short lesson for you.</span>
+          <span class="ai-warning"><strong>A gentle reminder:</strong> AI-generated content may sometimes contain incorrect facts or information. Please check important details with your teacher or a trusted source.</span>
+          <span class="card-link">See a quick overview <span aria-hidden="true">→</span></span>
+        </a>
+      </div>
+      <p class="teacher-prompt">Are you preparing a lesson? <a href="/teacher.html">I'm a teacher</a></p>
+    </section>
+
+    <section class="how-section" id="how-it-works" aria-labelledby="how-heading">
+      <div class="how-heading-wrap">
+        <p class="eyebrow">Clear steps. A little more ease.</p>
+        <h2 id="how-heading">How LessonEase works</h2>
+      </div>
+      <ol class="steps-list">
+        <li><span class="step-number">01</span><span class="step-text">Teacher adds a lesson</span></li>
+        <li><span class="step-number">02</span><span class="step-text">AI drafts clearer steps</span></li>
+        <li><span class="step-number">03</span><span class="step-text">Teacher reviews and approves</span></li>
+        <li><span class="step-number">04</span><span class="step-text">Student learns step by step</span></li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner"><a class="footer-brand" href="/">LessonEase</a><p>Every learner deserves a clear path through the lesson.</p></div>
+  </footer>
+</body>
+</html>

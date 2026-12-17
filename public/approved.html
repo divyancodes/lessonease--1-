@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f7f1">
+  <meta name="description" content="Open a classroom lesson your teacher has checked.">
+  <title>Teacher-approved materials — LessonEase</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/accessibility.css">
+  <script defer src="/js/common.js"></script>
+  <script defer src="/js/accessibility.js"></script>
+  <script defer src="/js/approved.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/" aria-label="LessonEase home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40" focusable="false"><path d="M6 10.5c5.5-2.1 10-.9 14 2.1v20c-4-3-8.5-4.2-14-2.1z"/><path d="M34 10.5c-5.5-2.1-10-.9-14 2.1v20c4-3 8.5-4.2 14-2.1z"/><path d="M20 13v19.6"/></svg></span><span>Lesson<span class="brand-accent">Ease</span></span></a>
+      <nav class="site-nav" aria-label="Main navigation"><a href="/">Home</a><a href="/teacher.html">I'm a teacher</a></nav>
+    </div>
+    <div class="toolbar-wrap" data-accessibility-toolbar></div>
+  </header>
+
+  <main class="page-shell content-page" id="main-content" tabindex="-1">
+    <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> A steady starting point</p>
+    <h1>Teacher-approved materials</h1>
+    <p class="page-intro">Enter the six-character code from your teacher. Your lesson will open one section at a time.</p>
+    <section class="form-panel code-entry-panel" aria-labelledby="open-lesson-heading">
+      <h2 id="open-lesson-heading">Open a lesson</h2>
+      <form id="lesson-code-form" novalidate>
+        <div class="form-field">
+          <label for="lesson-code-input">Lesson code</label>
+          <input id="lesson-code-input" name="code" type="text" maxlength="6" minlength="6" autocomplete="off" autocapitalize="characters" required data-voice-input aria-describedby="code-help">
+          <p class="field-hint" id="code-help">The code uses six letters or numbers. It does not use 0, O, 1, I, or L.</p>
+          <p class="inline-error" id="lesson-code-error" role="alert" aria-live="assertive" aria-atomic="true" hidden></p>
+        </div>
+        <button class="button button-primary" type="submit">Open lesson</button>
+        <p class="form-status" id="lesson-code-status" role="status" aria-live="polite" aria-atomic="true"></p>
+      </form>
+    </section>
+    <p class="small-note">Need a code? Ask your teacher. You can take your time with each lesson.</p>
+  </main>
+
+  <footer class="site-footer"><div class="footer-inner"><a class="footer-brand" href="/">LessonEase</a><p>Take your time. One small step is still progress.</p></div></footer>
+</body>
+</html>

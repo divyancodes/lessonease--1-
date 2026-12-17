@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f7f1">
+  <meta name="description" content="Make a short AI-generated overview of lesson text or a topic.">
+  <title>Quick AI overview — LessonEase</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/accessibility.css">
+  <script defer src="/js/common.js"></script>
+  <script defer src="/js/accessibility.js"></script>
+  <script defer src="/js/ai-overview.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/" aria-label="LessonEase home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40" focusable="false"><path d="M6 10.5c5.5-2.1 10-.9 14 2.1v20c-4-3-8.5-4.2-14-2.1z"/><path d="M34 10.5c-5.5-2.1-10-.9-14 2.1v20c4-3 8.5-4.2 14-2.1z"/><path d="M20 13v19.6"/></svg></span><span>Lesson<span class="brand-accent">Ease</span></span></a>
+      <nav class="site-nav" aria-label="Main navigation"><a href="/">Home</a><a href="/approved.html">Teacher-approved lessons</a></nav>
+    </div>
+    <div class="toolbar-wrap" data-accessibility-toolbar></div>
+  </header>
+
+  <main class="page-shell content-page" id="main-content" tabindex="-1">
+    <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> A quick starting point</p>
+    <h1>Quick AI overview</h1>
+    <div class="ai-warning ai-warning-banner" role="note"><strong>A gentle reminder:</strong> AI-generated content may sometimes contain incorrect facts or information. Please check important details with your teacher or a trusted source.</div>
+    <p class="page-intro">Paste lesson text for a simpler short overview, or enter a topic to get a brief starting point.</p>
+    <section class="form-panel overview-panel" aria-labelledby="overview-form-heading">
+      <h2 id="overview-form-heading">Make an overview</h2>
+      <form id="overview-form" novalidate>
+        <div class="form-field">
+          <label for="overview-text">Paste lesson text <span class="field-hint">(optional, up to 6000 characters)</span></label>
+          <textarea id="overview-text" name="text" rows="7" maxlength="6000" data-voice-input aria-describedby="overview-text-count"></textarea>
+          <p id="overview-text-count" class="character-count" aria-live="polite"><span id="overview-character-count">0</span> / 6000 characters</p>
+          <p id="overview-text-error" class="inline-error" role="alert" aria-live="assertive" aria-atomic="true" hidden></p>
+        </div>
+        <div class="form-field">
+          <label for="overview-topic">Topic <span class="field-hint">(optional, up to 160 characters)</span></label>
+          <input id="overview-topic" name="topic" type="text" maxlength="160" autocomplete="off" placeholder="For example, the water cycle">
+          <p id="overview-topic-error" class="inline-error" role="alert" aria-live="assertive" aria-atomic="true" hidden></p>
+        </div>
+        <p id="overview-input-error" class="inline-error" role="alert" aria-live="assertive" aria-atomic="true" hidden></p>
+        <button id="overview-submit" class="button button-primary" type="submit">Create quick overview</button>
+        <p id="overview-status" class="form-status" role="status" aria-live="polite" aria-atomic="true"></p>
+      </form>
+    </section>
+    <div class="phase-note"><strong>Your overview is not saved.</strong><span>It is not checked by a teacher. Please review important details with a trusted source.</span></div>
+  </main>
+
+  <footer class="site-footer"><div class="footer-inner"><a class="footer-brand" href="/">LessonEase</a><p>Take your time. One small step is still progress.</p></div></footer>
+</body>
+</html>

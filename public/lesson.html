@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f7f1">
+  <meta name="description" content="Learn through one teacher-approved lesson at a time, with a way that feels comfortable for you.">
+  <title>Your lesson — LessonEase</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/accessibility.css">
+  <script defer src="/js/common.js"></script>
+  <script defer src="/js/accessibility.js"></script>
+  <script defer src="/js/lesson-sentences.js"></script>
+  <script defer src="/js/lesson-words.js"></script>
+  <script defer src="/js/lesson-phrases.js"></script>
+  <script defer src="/js/lesson.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/" aria-label="LessonEase home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40" focusable="false"><path d="M6 10.5c5.5-2.1 10-.9 14 2.1v20c-4-3-8.5-4.2-14-2.1z"/><path d="M34 10.5c-5.5-2.1-10-.9-14 2.1v20c4-3 8.5-4.2 14-2.1z"/><path d="M20 13v19.6"/></svg></span><span>Lesson<span class="brand-accent">Ease</span></span></a>
+      <nav class="site-nav" aria-label="Main navigation"><a href="/">Home</a><a href="/approved.html">Teacher-approved lessons</a></nav>
+    </div>
+    <div class="toolbar-wrap" data-accessibility-toolbar></div>
+  </header>
+
+  <main class="page-shell content-page lesson-page" id="main-content" tabindex="-1">
+    <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> Your lesson, at your pace</p>
+    <div id="load-status" class="form-status" role="status" aria-live="polite" aria-atomic="true">Opening your lesson.</div>
+    <p id="load-error" class="inline-error" role="alert" aria-live="assertive" aria-atomic="true" tabindex="-1" hidden></p>
+
+    <section id="lesson-view" hidden aria-labelledby="lesson-title">
+      <div id="ai-caution" class="ai-warning ai-warning-banner" role="note" hidden></div>
+      <p id="sample-mode-label" class="sample-label" role="status" hidden><strong>Sample mode</strong> This is a built-in example lesson.</p>
+      <h1 id="lesson-title" tabindex="-1"></h1>
+      <section class="lesson-summary-panel" aria-labelledby="summary-heading">
+        <h2 id="summary-heading">In short</h2>
+        <p id="lesson-summary"></p>
+      </section>
+
+      <section id="original-lesson-panel" class="lesson-subpanel comparison-panel" aria-labelledby="comparison-heading" hidden>
+        <h2 id="comparison-heading">Original lesson</h2>
+        <button id="comparison-toggle" class="button button-quiet" type="button" aria-expanded="false" aria-controls="original-content">Show the original lesson</button>
+        <div id="original-content" hidden><pre id="original-text" class="source-copy"></pre></div>
+      </section>
+
+      <section id="level-picker" class="level-picker-panel" aria-labelledby="level-picker-heading" hidden>
+        <h2 id="level-picker-heading">How would you like to learn this?</h2>
+        <p id="level-picker-intro" class="small-note"></p>
+        <div id="level-choices" class="level-choices" role="group" aria-label="Choose a way to learn"></div>
+        <p id="level-picker-status" class="form-status" role="status" aria-live="polite" aria-atomic="true"></p>
+        <button id="start-learning-button" class="button button-primary start-learning-button" type="button">Start learning</button>
+      </section>
+
+      <div id="active-learning" hidden>
+        <div class="learning-mode-bar">
+          <p id="learning-mode-label" class="eyebrow" aria-live="polite"></p>
+          <button id="change-level-button" class="button button-quiet" type="button" hidden>Change how I'm learning</button>
+        </div>
+
+        <section id="sentences-mode" aria-label="Sentences learning view" hidden>
+          <section id="section-view" class="lesson-section-panel" aria-labelledby="section-title">
+            <p id="section-progress" class="eyebrow" aria-live="polite"></p>
+            <h2 id="section-title" tabindex="-1"></h2>
+            <div id="section-text" class="lesson-reading-text"></div>
+            <section id="steps-panel" class="lesson-subpanel" aria-labelledby="steps-heading" hidden>
+              <h3 id="steps-heading">Steps to follow</h3>
+              <ol id="section-steps"></ol>
+            </section>
+            <section id="vocabulary-panel" class="lesson-subpanel" aria-labelledby="vocabulary-heading" hidden>
+              <h3 id="vocabulary-heading">Words in this section</h3>
+              <p class="small-note">Open a word to read its meaning.</p>
+              <div id="section-vocabulary"></div>
+            </section>
+            <div class="lesson-speech-row"><button id="listen-section" class="button button-quiet" type="button">Listen to this section</button><span id="speech-status" class="form-status" role="status" aria-live="polite"></span></div>
+          </section>
+
+          <section id="practice-view" class="practice-panel" aria-labelledby="practice-heading">
+            <h2 id="practice-heading">Practice for this section</h2>
+            <p class="small-note">Choose an answer, then check it. Your first checked answer counts toward your score.</p>
+            <div id="questions-list"></div>
+            <p id="practice-error" class="inline-error" role="alert" aria-live="assertive" aria-atomic="true" hidden></p>
+            <div class="lesson-navigation">
+              <button id="previous-section" class="button button-quiet" type="button">Previous section</button>
+              <button id="next-section" class="button button-primary" type="button">Next section</button>
+            </div>
+          </section>
+
+          <section id="results-view" class="results-panel" aria-labelledby="results-heading" hidden>
+            <p class="eyebrow">You reached the end</p>
+            <h2 id="results-heading" tabindex="-1">Your practice result</h2>
+            <p id="score-summary" class="score-summary"></p>
+            <section id="revisit-panel" aria-labelledby="revisit-heading" hidden>
+              <h3 id="revisit-heading">Sections you may want to revisit</h3>
+              <ul id="revisit-list" class="revisit-list"></ul>
+            </section>
+            <p id="all-correct-message" class="all-correct-message" hidden>Great work. You can read any section again whenever you like.</p>
+            <button id="start-again" class="button button-primary" type="button">Start again</button>
+          </section>
+        </section>
+
+        <section id="words-mode" aria-labelledby="words-mode-heading" hidden></section>
+        <section id="phrases-mode" aria-labelledby="phrases-mode-heading" hidden></section>
+      </div>
+    </section>
+
+    <p class="small-note"><a href="/approved.html">Open another lesson</a></p>
+  </main>
+
+  <footer class="site-footer"><div class="footer-inner"><a class="footer-brand" href="/">LessonEase</a><p>Every small step counts.</p></div></footer>
+</body>
+</html>

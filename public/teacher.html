@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f7f1">
+  <meta name="description" content="Prepare a classroom lesson in different ways, review every detail, and share only the version you approve.">
+  <title>Teacher tools — LessonEase</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/accessibility.css">
+  <script defer src="/js/common.js"></script>
+  <script defer src="/js/accessibility.js"></script>
+  <script defer src="/js/teacher-editor.js"></script>
+  <script defer src="/js/teacher.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/" aria-label="LessonEase home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40" focusable="false"><path d="M6 10.5c5.5-2.1 10-.9 14 2.1v20c-4-3-8.5-4.2-14-2.1z"/><path d="M34 10.5c-5.5-2.1-10-.9-14 2.1v20c4-3 8.5-4.2 14-2.1z"/><path d="M20 13v19.6"/></svg></span><span>Lesson<span class="brand-accent">Ease</span></span></a>
+      <nav class="site-nav" aria-label="Main navigation"><a href="/">Home</a><a href="/approved.html">Student lessons</a></nav>
+    </div>
+    <div class="toolbar-wrap" data-accessibility-toolbar></div>
+  </header>
+
+  <main class="page-shell content-page" id="main-content" tabindex="-1">
+    <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> For teachers</p>
+    <h1>Prepare a lesson with different ways to learn</h1>
+    <p class="page-intro">Add a lesson, choose the ways of learning to include, then review and edit every detail before students can open it.</p>
+
+    <section class="form-panel" aria-labelledby="intake-heading">
+      <h2 id="intake-heading">1. Add lesson text</h2>
+      <form id="adapt-form" novalidate>
+        <div class="form-field">
+          <label for="lesson-title">Lesson title <span class="field-hint">(optional)</span></label>
+          <input id="lesson-title" name="title" type="text" maxlength="120" autocomplete="off" placeholder="For example, How plants grow">
+        </div>
+        <div class="form-field">
+          <label for="lesson-source">Paste lesson text <span class="field-hint">(up to 6000 characters)</span></label>
+          <textarea id="lesson-source" name="text" maxlength="6000" rows="9" required data-voice-input aria-describedby="source-count" placeholder="Paste a short classroom lesson here."></textarea>
+          <p class="character-count" id="source-count" aria-live="polite"><span id="character-count">0</span> / 6000 characters</p>
+          <p class="inline-error" id="adapt-error" role="alert" aria-live="assertive" aria-atomic="true" hidden></p>
+        </div>
+        <fieldset class="support-group level-choice-group" id="level-choice-group" aria-describedby="level-selection-help level-selection-error">
+          <legend>Which support levels should this lesson include?</legend>
+          <p class="small-note" id="level-selection-help">Choose one or more. These are different ways to present the same lesson.</p>
+          <div class="support-grid level-choice-grid">
+            <label class="support-option level-choice"><input type="checkbox" name="selectedLevels" value="1" id="include-words"> <span><strong>Words</strong><span class="level-description">Key words with short meanings</span></span></label>
+            <label class="support-option level-choice"><input type="checkbox" name="selectedLevels" value="2" id="include-phrases"> <span><strong>Phrases</strong><span class="level-description">Short phrases with key words</span></span></label>
+            <label class="support-option level-choice"><input type="checkbox" name="selectedLevels" value="3" id="include-sentences" checked> <span><strong>Sentences</strong><span class="level-description">The full lesson with sections</span></span></label>
+          </div>
+          <p class="inline-error" id="level-selection-error" role="alert" aria-live="assertive" aria-atomic="true" hidden></p>
+        </fieldset>
+        <fieldset class="support-group starting-level-group" id="starting-level-group" aria-describedby="starting-level-help">
+          <legend>Suggested starting level</legend>
+          <p class="small-note" id="starting-level-help">Students can choose any enabled level and change it while learning.</p>
+          <div class="starting-level-options">
+            <label class="support-option"><input type="radio" name="defaultLevel" value="1" id="start-words"> <span>Words</span></label>
+            <label class="support-option"><input type="radio" name="defaultLevel" value="2" id="start-phrases"> <span>Phrases</span></label>
+            <label class="support-option"><input type="radio" name="defaultLevel" value="3" id="start-sentences" checked> <span>Sentences</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="support-group">
+          <legend>Choose supports for this lesson</legend>
+          <div class="support-grid">
+            <label class="support-option"><input type="checkbox" name="supports" value="simpler-words"> <span>Simpler wording</span></label>
+            <label class="support-option"><input type="checkbox" name="supports" value="define-key-words"> <span>Define key words</span></label>
+            <label class="support-option"><input type="checkbox" name="supports" value="numbered-steps"> <span>Numbered steps</span></label>
+            <label class="support-option"><input type="checkbox" name="supports" value="short-summary"> <span>Short summary</span></label>
+            <label class="support-option"><input type="checkbox" name="supports" value="shorter-sections"> <span>Shorter sections</span></label>
+          </div>
+        </fieldset>
+        <button class="button button-primary" id="adapt-button" type="submit">Adapt lesson</button>
+        <p class="form-status" id="adapt-status" role="status" aria-live="polite" aria-atomic="true"></p>
+      </form>
+    </section>
+
+    <section class="review-panel" id="review-panel" aria-labelledby="review-heading" hidden>
+      <p class="eyebrow">Teacher review</p>
+      <h2 id="review-heading">2. Review and edit</h2>
+      <p class="page-intro">The original is read-only. Edit the adapted version on the right. Please check facts and details before publishing.</p>
+      <p class="sample-label" id="sample-label" role="status" hidden><strong>Sample mode</strong> This demo is showing a built-in photosynthesis lesson instead of adapting the pasted text. No API key is configured.</p>
+      <p class="generation-note" id="generation-note" role="status" aria-live="polite" aria-atomic="true" hidden></p>
+      <div class="review-grid">
+        <aside class="source-pane" aria-labelledby="original-heading">
+          <h3 id="original-heading">Original lesson</h3>
+          <pre id="original-copy" class="source-copy"></pre>
+        </aside>
+        <div class="adapted-pane">
+          <h3>Adapted lesson</h3>
+          <div id="level-tabs" class="level-tabs" role="tablist" aria-label="Generated support levels"></div>
+          <p class="empty-level-note" id="no-generated-levels" role="status" hidden>No selected level was ready to review. Choose a level and adapt again, or save this as an unpublished draft.</p>
+          <div id="lesson-editor" class="lesson-editor" role="tabpanel" tabindex="0" aria-label="Editable adapted lesson"></div>
+          <p class="inline-error" id="editor-image-error" role="alert" aria-live="assertive" aria-atomic="true" hidden></p>
+          <p class="small-note image-license-note">If you use picture symbols from a symbol set, check its licence terms.</p>
+          <div class="editor-management-actions" id="sentences-management">
+            <button class="button button-quiet" type="button" data-editor-action="add-section">Add a section</button>
+            <button class="button button-quiet" type="button" data-editor-action="add-vocabulary">Add a vocabulary word</button>
+          </div>
+          <div class="editor-management-actions" id="words-management" hidden>
+            <button class="button button-quiet" type="button" data-editor-action="add-word">Add a word</button>
+          </div>
+          <div class="editor-management-actions" id="phrases-management" hidden>
+            <button class="button button-quiet" type="button" data-editor-action="add-phrase">Add a phrase</button>
+          </div>
+        </div>
+      </div>
+      <div class="review-actions">
+        <label class="review-confirmation" for="review-confirmation"><input id="review-confirmation" type="checkbox"> <span>I have reviewed this content for accuracy</span></label>
+        <p class="inline-error" id="review-error" role="alert" aria-live="assertive" aria-atomic="true" hidden></p>
+        <div class="button-row">
+          <button class="button button-quiet" id="save-draft-button" type="button">Save draft</button>
+          <button class="button button-primary" id="publish-button" type="button" disabled>Approve and publish</button>
+        </div>
+        <p class="form-status" id="review-status" role="status" aria-live="polite" aria-atomic="true"></p>
+      </div>
+      <section class="credential-panel" id="credential-panel" aria-labelledby="credential-heading" hidden>
+        <h3 id="credential-heading">Your lesson code</h3>
+        <p class="credential-status" id="credential-status"></p>
+        <p class="lesson-code-large" id="lesson-code"></p>
+        <button class="button button-quiet" id="copy-code-button" type="button">Copy lesson code</button>
+        <p class="student-link-label">Student link</p>
+        <a class="student-link" id="student-link" href="/approved.html"></a>
+        <p class="private-key-warning">Keep this key private. It lets you edit this lesson.</p>
+        <code class="edit-key-value" id="edit-key-value"></code>
+      </section>
+    </section>
+
+    <section class="saved-lessons-panel" aria-labelledby="saved-lessons-heading">
+      <h2 id="saved-lessons-heading">My lessons</h2>
+      <p class="page-intro">This list is saved only in this browser. Keep your edit key private.</p>
+      <p id="saved-lessons-empty" class="empty-note">Lessons you save will appear here.</p>
+      <ul id="saved-lessons-list" class="saved-lessons-list"></ul>
+    </section>
+
+    <section class="form-panel cross-device-panel" aria-labelledby="cross-device-heading">
+      <h2 id="cross-device-heading">Edit from another device</h2>
+      <p>Enter the lesson code and private edit key you saved. Students do not need the edit key.</p>
+      <form id="cross-device-form" novalidate>
+        <div class="form-field">
+          <label for="edit-code">Lesson code</label>
+          <input id="edit-code" name="code" type="text" maxlength="6" autocomplete="off" autocapitalize="characters" data-voice-input>
+          <p class="inline-error" id="edit-code-error" role="alert" aria-live="assertive" aria-atomic="true" hidden></p>
+        </div>
+        <div class="form-field">
+          <label for="edit-key">Private edit key</label>
+          <input id="edit-key" name="editKey" type="password" autocomplete="off">
+          <p class="inline-error" id="edit-key-error" role="alert" aria-live="assertive" aria-atomic="true" hidden></p>
+        </div>
+        <button class="button button-quiet" id="load-edit-button" type="submit">Open lesson for editing</button>
+        <p class="form-status" id="edit-status" role="status" aria-live="polite" aria-atomic="true"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="footer-inner"><a class="footer-brand" href="/">LessonEase</a><p>Teacher review is part of the learning path.</p></div></footer>
+</body>
+</html>

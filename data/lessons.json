@@ -1,0 +1,265 @@
+[
+  {
+    "status": "published",
+    "title": "Sample lesson: How plants make food",
+    "original": "Plants use sunlight, water, and carbon dioxide to make sugar. This process is called photosynthesis. Plants release oxygen during this process.",
+    "supports": [],
+    "summary": "Plants use sunlight, water, and carbon dioxide to make sugar. This process is called photosynthesis, and oxygen is released.",
+    "vocabulary": [
+      {
+        "term": "Photosynthesis",
+        "definition": "The process plants use to make sugar with light, water, and carbon dioxide."
+      },
+      {
+        "term": "Carbon dioxide",
+        "definition": "A gas in the air that plants use during photosynthesis."
+      },
+      {
+        "term": "Oxygen",
+        "definition": "A gas plants release during photosynthesis."
+      }
+    ],
+    "sections": [
+      {
+        "id": "section-light",
+        "title": "Plants use light",
+        "text": "A plant takes in sunlight through its leaves. Sunlight gives the plant energy for photosynthesis.",
+        "steps": [
+          "The leaves take in sunlight.",
+          "The sunlight gives the plant energy."
+        ]
+      },
+      {
+        "id": "section-materials",
+        "title": "Plants use water and carbon dioxide",
+        "text": "The plant takes in water through its roots. It also takes in carbon dioxide from the air.",
+        "steps": [
+          "Roots take in water.",
+          "Leaves take in carbon dioxide from the air."
+        ]
+      },
+      {
+        "id": "section-sugar",
+        "title": "Plants make sugar and release oxygen",
+        "text": "The plant uses sunlight, water, and carbon dioxide to make sugar. The plant releases oxygen.",
+        "steps": [
+          "The plant uses the sunlight, water, and carbon dioxide.",
+          "The plant makes sugar and releases oxygen."
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "id": "question-light",
+        "sectionId": "section-light",
+        "question": "What gives the plant energy for photosynthesis?",
+        "options": [
+          "Sunlight",
+          "Sand",
+          "A sound"
+        ],
+        "correctIndex": 0,
+        "explanation": "Sunlight gives the plant energy for photosynthesis."
+      },
+      {
+        "id": "question-materials",
+        "sectionId": "section-materials",
+        "question": "Where does a plant take in water?",
+        "options": [
+          "Through its roots",
+          "Through its flowers",
+          "From the sunlight"
+        ],
+        "correctIndex": 0,
+        "explanation": "The plant takes in water through its roots."
+      },
+      {
+        "id": "question-sugar",
+        "sectionId": "section-sugar",
+        "question": "What does the plant release during photosynthesis?",
+        "options": [
+          "Oxygen",
+          "Sand",
+          "Sunlight"
+        ],
+        "correctIndex": 0,
+        "explanation": "The plant releases oxygen during photosynthesis."
+      }
+    ],
+    "levels": {
+      "1": {
+        "enabled": true,
+        "words": [
+          {
+            "id": "word-sunlight",
+            "word": "Sunlight",
+            "meaning": "Light from the sun.",
+            "emoji": "☀️",
+            "pictureDescription": "A bright sun shining in the sky."
+          },
+          {
+            "id": "word-water",
+            "word": "Water",
+            "meaning": "A clear liquid plants need.",
+            "emoji": "💧",
+            "pictureDescription": "A drop of clear water."
+          },
+          {
+            "id": "word-roots",
+            "word": "Roots",
+            "meaning": "Plant parts that take in water.",
+            "emoji": "🌱",
+            "pictureDescription": "Plant roots growing under the soil."
+          },
+          {
+            "id": "word-sugar",
+            "word": "Sugar",
+            "meaning": "Food plants make during photosynthesis.",
+            "emoji": "🍬",
+            "pictureDescription": "A small piece of sugar."
+          },
+          {
+            "id": "word-oxygen",
+            "word": "Oxygen",
+            "meaning": "A gas plants release.",
+            "emoji": "💨",
+            "pictureDescription": "Air moving gently from a green leaf."
+          }
+        ],
+        "matching": [
+          {
+            "id": "match-sunlight",
+            "wordId": "word-sunlight",
+            "distractorWordIds": [
+              "word-water",
+              "word-roots"
+            ]
+          },
+          {
+            "id": "match-water",
+            "wordId": "word-water",
+            "distractorWordIds": [
+              "word-sugar",
+              "word-oxygen"
+            ]
+          },
+          {
+            "id": "match-roots",
+            "wordId": "word-roots",
+            "distractorWordIds": [
+              "word-sunlight",
+              "word-sugar"
+            ]
+          },
+          {
+            "id": "match-sugar",
+            "wordId": "word-sugar",
+            "distractorWordIds": [
+              "word-water",
+              "word-oxygen"
+            ]
+          },
+          {
+            "id": "match-oxygen",
+            "wordId": "word-oxygen",
+            "distractorWordIds": [
+              "word-roots",
+              "word-sunlight"
+            ]
+          }
+        ]
+      },
+      "2": {
+        "enabled": true,
+        "phrases": [
+          {
+            "id": "phrase-sunlight",
+            "text": "Sunlight gives plants energy",
+            "keyWord": "Sunlight",
+            "meaning": "Light from the sun.",
+            "emoji": "☀️",
+            "pictureDescription": "A bright sun shining in the sky."
+          },
+          {
+            "id": "phrase-roots",
+            "text": "Roots take in water",
+            "keyWord": "Roots",
+            "meaning": "Plant parts that take in water.",
+            "emoji": "🌱",
+            "pictureDescription": "Plant roots growing under the soil."
+          },
+          {
+            "id": "phrase-leaves",
+            "text": "Leaves take in carbon dioxide",
+            "keyWord": "Leaves",
+            "meaning": "The flat green parts of a plant.",
+            "emoji": "🍃",
+            "pictureDescription": "A green leaf on a plant."
+          },
+          {
+            "id": "phrase-sugar",
+            "text": "Plants make sugar",
+            "keyWord": "sugar",
+            "meaning": "Food plants make during photosynthesis.",
+            "emoji": "🍬",
+            "pictureDescription": "A small piece of sugar."
+          },
+          {
+            "id": "phrase-oxygen",
+            "text": "Plants release oxygen",
+            "keyWord": "oxygen",
+            "meaning": "A gas plants release.",
+            "emoji": "💨",
+            "pictureDescription": "Air moving gently from a green leaf."
+          }
+        ],
+        "questions": [
+          {
+            "id": "phrase-question-sunlight",
+            "phraseId": "phrase-sunlight",
+            "question": "What gives plants energy?",
+            "options": [
+              "Sunlight",
+              "Sand",
+              "Sound"
+            ],
+            "correctIndex": 0,
+            "explanation": "Sunlight gives plants energy for photosynthesis."
+          },
+          {
+            "id": "phrase-question-leaves",
+            "phraseId": "phrase-leaves",
+            "question": "What takes in carbon dioxide?",
+            "options": [
+              "Leaves",
+              "Roots",
+              "Sugar"
+            ],
+            "correctIndex": 0,
+            "explanation": "Leaves take in carbon dioxide from the air."
+          },
+          {
+            "id": "phrase-question-oxygen",
+            "phraseId": "phrase-oxygen",
+            "question": "What do plants release?",
+            "options": [
+              "Oxygen",
+              "Sugar",
+              "Sunlight"
+            ],
+            "correctIndex": 0,
+            "explanation": "Plants release oxygen during photosynthesis."
+          }
+        ]
+      },
+      "3": {
+        "enabled": true
+      }
+    },
+    "defaultLevel": 1,
+    "code": "KT78GE",
+    "editKey": "2mTMzGUD1FMnNuP-BqJ_3BEhWxyipdEu6XDcerPexoA",
+    "createdAt": "2026-12-04T06:49:20.814Z",
+    "updatedAt": "2026-12-04T06:49:20.822Z"
+  }
+]
